@@ -1,8 +1,12 @@
 import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router";
 import "./Center.css";
 
 export default function () {
   const [user, setUser] = useState({ name: "", credit: 0 });
+  let [searchParams] = useSearchParams()
+  console.log(searchParams.get('id'));
+
   const handleSubmit = (e) => {
     e.preventDefault();
     console.log(user);

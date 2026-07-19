@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
-import { createClient } from "@supabase/supabase-js";
+import supabase from "../utils/supabase-client";
 import "./RankAdmin.css";
-const supabase = createClient(import.meta.env.VITE_SUPABASE_URL, import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY);
 
 export default function RankAdmin() {
   const [rank, setRank] = useState({ usn: "", uname: "", ucredit: 0, ucourse: "", uclass: "" });

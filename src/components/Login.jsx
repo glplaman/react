@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { createClient } from "@supabase/supabase-js";
-const supabase = createClient(import.meta.env.VITE_SUPABASE_URL, import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY);
+import { Link } from "react-router";
+import supabase from "../utils/supabase-client";
 import "./Register.css";
 export default function () {
   const [uemail, setUemail] = useState("");
@@ -24,6 +24,7 @@ export default function () {
         <input type="email" placeholder="Your email" onChange={(e) => setUemail(e.target.value)} required />
         <input type="password" placeholder="Your pass" onChange={(e) => setUpass(e.target.value)} required />
         <button type="submit">submit</button>
+        <div>Not have an acount? <Link to='/register'>Register</Link></div>
       </form>
     </div>
   );

@@ -1,12 +1,15 @@
 :root {
-  --main-color: #da0008;
+  --main-color: #c72227;
   --warn-color: #c5237a;
   --text: #6b6375;
   --text-h: #08060d;
+  --nav-h: 80px;
+  --footer-h: 120px;
   --bg: #fff;
   --border: #e5e4e7;
   --code-bg: #f4f3ec;
   --accent: #aa3bff;
+  --p-m-g: 10px;
   --accent-bg: rgba(170, 59, 255, 0.1);
   --accent-border: rgba(170, 59, 255, 0.5);
   --social-bg: rgba(244, 243, 236, 0.5);
@@ -64,9 +67,6 @@ html {
 
 body {
   font-size: 16px;
-  background-color: var(--main-color);
-  color: #fff;
-  background-image: linear-gradient(var(--main-color), #790002);
 }
 
 body::-webkit-scrollbar {
@@ -82,6 +82,8 @@ body::-webkit-scrollbar-thumb {
   max-width: 100%;
   margin: 0 auto;
   min-height: 100svh;
+  display: flex;
+  flex-direction: column;
 }
 
 h1,
@@ -149,4 +151,23 @@ textarea {
 
 ul {
   list-style: none;
+}
+
+.top-header {
+  position: fixed;
+  right: 0;
+  top: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  background-color: var(--main-color);
+}
+
+.red {
+  background-color: #f40;
+}
+
+.blue {
+  background-color: #089;
 }

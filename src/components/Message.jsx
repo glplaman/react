@@ -1,8 +1,6 @@
 import { useEffect, useState } from "react";
-import { createClient } from "@supabase/supabase-js";
 import "./Message.css";
-const supabase = createClient(import.meta.env.VITE_SUPABASE_URL, import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY);
-
+import supabase from "../utils/supabase-client";
 export default function Message({ session }) {
   const [msgs, setMsgs] = useState([]);
   const [msg, setMsg] = useState({ title: "", desc: "" });
@@ -58,15 +56,20 @@ export default function Message({ session }) {
 
   useEffect(() => {
     const ch = supabase.channel("msg");
+
     ch.on("postgres_changes", { event: "insert", schema: "public", table: "messages" }, (payload) => {
+      console.log(payload);
       const newmsg = payload.new;
       setMsgs((prev) => [newmsg, ...prev]);
     });
+
     ch.on("postgres_changes", { event: "delete", schema: "public", table: "messages" }, (payload) => {
       const deletedTaskId = payload.old.id;
       setMsgs((prev) => prev.filter((task) => task.id !== deletedTaskId));
     });
+
     ch.subscribe((sta) => console.log(sta));
+
     return () => {
       supabase.removeChannel(ch);
     };
@@ -81,19 +84,20 @@ export default function Message({ session }) {
         <input type="text" id="desc" onChange={(e) => setMsg((prev) => ({ ...prev, desc: e.target.value }))} />
         <button type="submit">submit</button>
       </form>
-      <ul>
+      {/* <ul>
         {msgs.map((item, ind) => (
           <li key={item.id}>
             <span>
               {ind + 1}. {item.title}：{item.desc}
-              {item.email}
             </span>
             <button type="button" onClick={() => deleteByEmail(item.id)}>
               Del
             </button>
           </li>
         ))}
-      </ul>
+      </ul> */}
+      <div style={{ height: '1000px' }}>test</div>
+      <div id="#tar">tar</div>
     </div>
   );
 }

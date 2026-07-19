@@ -1,12 +1,14 @@
 import { useEffect, useState, useMemo } from "react";
-import { createClient } from "@supabase/supabase-js";
+import supabase from "../../utils/supabase-client";
+import logo from "../../assets/starCup.svg";
+// fontsource 1
+import '@fontsource/montecarlo';
+// fontsource 2
 import "./Rank.css";
-import logo from "./assets/starCup.svg";
-const supabase = createClient(import.meta.env.VITE_SUPABASE_URL, import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY);
 
 export default function Rank() {
   const [ranks, setRanks] = useState([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
   const [course, setCourse] = useState("软件项目管理");
   const [sortConfig, setSortConfig] = useState({ key: null, direction: "asc" });
 
@@ -54,10 +56,11 @@ export default function Rank() {
     return sortableItems;
   }, [ranks, sortConfig]);
 
+
   return (
-    <div className="container">
-      <nav>
-        <img src={logo} alt="" />
+    <div className="rank">
+      <nav className="nav">
+        <img className="img" src={logo} alt="logo" />
         <ul>
           <li onClick={() => setCourse("软件项目管理")} className={course == "软件项目管理" ? "active" : ""}>
             软件项目管理
@@ -67,12 +70,9 @@ export default function Rank() {
           </li>
         </ul>
       </nav>
-      {isLoading ? (
-        <div className="mask">Loading</div>
-      ) : !ranks || ranks.length == 0 ? (
-        <div>数据为空</div>
-      ) : (
-        <>
+      <div className="cont">
+        {isLoading ?
+          <div className="mask">Loading...</div> :
           <table>
             <thead>
               <tr>
@@ -97,9 +97,9 @@ export default function Rank() {
                 </tr>
               ))}
             </tbody>
-          </table>
-        </>
-      )}
+          </table>}
+        {/* if (!ranks || ranks.length == 0) return <div>数据为空</div>; */}
+      </div>
     </div>
   );
 }
