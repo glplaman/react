@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
-import "./Center.css";
+import styles from "./center.module.css";
 
 export default function () {
   const [user, setUser] = useState({ name: "", credit: 0 });
@@ -13,8 +13,8 @@ export default function () {
   };
   return (
     <div className="container">
-      <form className="form" onSubmit={handleSubmit}>
-        <div className="item">
+      <form className={styles.form} onSubmit={handleSubmit}>
+        <div className={styles.item}>
           <label>姓名</label>
           <input
             type="text"
@@ -23,7 +23,7 @@ export default function () {
             }}
           />
         </div>
-        <div className="item">
+        <div className={styles.item}>
           <label>积分</label>
           <input
             type="text"

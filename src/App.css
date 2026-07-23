@@ -3,7 +3,6 @@ nav {
   gap: var(--p-m-g);
   border-bottom: 1px solid #eee;
   line-height: 2;
-  margin-bottom: 2rem;
 
   a {
     text-decoration: none;

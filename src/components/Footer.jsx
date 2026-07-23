@@ -1,5 +1,5 @@
 import "./Footer.css";
-export default function Footer() {
+const Footer = () => {
   return (
     <>
       <footer>
@@ -8,5 +8,7 @@ export default function Footer() {
         <div>glplaman from the No 54414 of PLA</div>
       </footer>
     </>
-  );
+  )
 }
+
+export default Footer

@@ -4,12 +4,13 @@ import logo from "../../assets/starCup.svg";
 // fontsource 1
 import '@fontsource/montecarlo';
 // fontsource 2
-import "./Rank.css";
+import styles from "./Rank.module.css";
 
 export default function Rank() {
+  const courses = [{ id: 0, title: '软件项目管理' }, { id: 1, title: '计算机应用基础' }]
   const [ranks, setRanks] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
-  const [course, setCourse] = useState("软件项目管理");
+  const [course, setCourse] = useState(courses[0].title);
   const [sortConfig, setSortConfig] = useState({ key: null, direction: "asc" });
 
   useEffect(() => {
@@ -18,11 +19,12 @@ export default function Rank() {
 
   const getRanks = async () => {
     setIsLoading(true);
-    const { error, data } = await supabase.from("ranks").select().eq("ucourse", course);
+    const { error, data } = await supabase.from("ranks").select('id,usn,uname,ucredit,uclass').eq("ucourse", course);
     if (error) {
       console.error(error);
       return;
     }
+    console.log('data', data);
     setRanks(data);
     setIsLoading(false);
   };
@@ -58,46 +60,41 @@ export default function Rank() {
 
 
   return (
-    <div className="rank">
-      <nav className="nav">
-        <img className="img" src={logo} alt="logo" />
+    <div className={styles.rank}>
+      <nav className={styles.nav}>
+        <img className={styles.img} src={logo} alt="logo" />
         <ul>
-          <li onClick={() => setCourse("软件项目管理")} className={course == "软件项目管理" ? "active" : ""}>
-            软件项目管理
-          </li>
-          <li onClick={() => setCourse("计算机应用基础")} className={course == "计算机应用基础" ? "active" : ""}>
-            计算机应用基础
-          </li>
+          {courses.map(item => (
+            <li key={item.id} onClick={() => setCourse(item.title)} className={course == item.title ? styles.active : ""}>
+              {item.title}
+            </li>
+          ))}
         </ul>
       </nav>
-      <div className="cont">
+      <div className={styles.cont}>
         {isLoading ?
-          <div className="mask">Loading...</div> :
-          <table>
-            <thead>
-              <tr>
-                <th onClick={() => requestSort("usn")}>学号 {sortConfig.key === "usn" && (sortConfig.direction === "asc" ? "↑" : "↓")}</th>
-                <th onClick={() => requestSort("uname")}>姓名 {sortConfig.key === "uname" && (sortConfig.direction === "asc" ? "↑" : "↓")}</th>
-                <th onClick={() => requestSort("ucredit")}>积分 {sortConfig.key === "ucredit" && (sortConfig.direction === "asc" ? "↑" : "↓")}</th>
-                <th>课程</th>
-                <th onClick={() => requestSort("uclass")}>班级 {sortConfig.key === "uclass" && (sortConfig.direction === "asc" ? "↑" : "↓")}</th>
-                <th onClick={() => requestSort("updated_at")}>更新时间 {sortConfig.key === "updated_at" && (sortConfig.direction === "asc" ? "↑" : "↓")}</th>
-              </tr>
-            </thead>
+          <div className={styles.mask}>Loading...</div> :
+          <>
+            <div className={`${styles.grid} ${styles.header}`}>
+              <span onClick={() => requestSort("usn")}>学号 {sortConfig.key === "usn" && (sortConfig.direction === "asc" ? "↑" : "↓")}</span>
+              <span onClick={() => requestSort("uname")}>姓名 {sortConfig.key === "uname" && (sortConfig.direction === "asc" ? "↑" : "↓")}</span>
+              <span onClick={() => requestSort("ucredit")}>积分 {sortConfig.key === "ucredit" && (sortConfig.direction === "asc" ? "↑" : "↓")}</span>
+              <span onClick={() => requestSort("uclass")}>班级 {sortConfig.key === "uclass" && (sortConfig.direction === "asc" ? "↑" : "↓")}</span>
+            </div>
 
-            <tbody>
+            <div className={styles.wrap}>
               {sortedRanks.map((item) => (
-                <tr key={item.id}>
-                  <td>{item.usn}</td>
-                  <td>{item.uname}</td>
-                  <td>{item.ucredit}</td>
-                  <td>{item.ucourse}</td>
-                  <td>{item.uclass}</td>
-                  <td>{item.updated_at ? new Date(item.updated_at).toLocaleString("zh-CN") : "-"}</td>
-                </tr>
+                <div className={styles.grid} key={item.id}>
+                  <span>{item.usn}</span>
+                  <span>{item.uname}</span>
+                  <span><span className={styles.desktop}>{'⭐'.repeat(item.ucredit)}</span><span className={styles.mobile}>{item.ucredit}</span></span>
+                  <span>{item.uclass}</span>
+                  {/* <td>{item.updated_at ? new Date(item.updated_at).toLocaleString("zh-CN") : "-"}</td> */}
+                </div>
               ))}
-            </tbody>
-          </table>}
+            </div>
+          </>
+        }
         {/* if (!ranks || ranks.length == 0) return <div>数据为空</div>; */}
       </div>
     </div>
