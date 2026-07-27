@@ -1,3 +1,5 @@
+@import "tailwindcss";
+
 :root {
   --main-color: #c72227;
   --warn-color: #c5237a;

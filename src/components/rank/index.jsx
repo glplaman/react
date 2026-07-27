@@ -1,16 +1,22 @@
 import { useEffect, useState, useMemo } from "react";
 import supabase from "../../utils/supabase-client";
-import logo from "../../assets/starCup.svg";
+import NavHeader from "./NavHeader";
+import RankItem from "./RankItem";
 // fontsource 1
 import '@fontsource/montecarlo';
 // fontsource 2
 import styles from "./Rank.module.css";
 
 export default function Rank() {
-  const courses = [{ id: 0, title: '软件项目管理' }, { id: 1, title: '计算机应用基础' }]
-  const [ranks, setRanks] = useState([]);
+  const courses = [
+    { id: 100, title: '软件项目管理' },
+    { id: 101, title: '计算机应用基础' },
+    { id: 102, title: '计算机网络' },
+    { id: 103, title: '前端开发' }]
   const [isLoading, setIsLoading] = useState(false);
   const [course, setCourse] = useState(courses[0].title);
+  const [curCourse, setCurCourse] = useState(courses[0].title);
+  const [ranks, setRanks] = useState([]);
   const [sortConfig, setSortConfig] = useState({ key: null, direction: "asc" });
 
   useEffect(() => {
@@ -30,10 +36,10 @@ export default function Rank() {
   };
 
   const requestSort = (key) => {
-    let direction = "asc";
-    // 如果点击的是当前正在排序的列，则切换方向；否则默认为升序
-    if (sortConfig.key === key && sortConfig.direction === "asc") {
-      direction = "desc";
+    let direction = "desc";
+    // 如果点击的是当前正在排序的列，则切换方向；否则默认为降序
+    if (sortConfig.key === key && sortConfig.direction === "desc") {
+      direction = "asc";
     }
     setSortConfig({ key, direction });
   };
@@ -58,44 +64,32 @@ export default function Rank() {
     return sortableItems;
   }, [ranks, sortConfig]);
 
+  const handleSelect = (title) => {
+    setCourse(title)
+    setCurCourse(title)
+  }
 
   return (
     <div className={styles.rank}>
-      <nav className={styles.nav}>
-        <img className={styles.img} src={logo} alt="logo" />
-        <ul>
-          {courses.map(item => (
-            <li key={item.id} onClick={() => setCourse(item.title)} className={course == item.title ? styles.active : ""}>
-              {item.title}
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <NavHeader courses={courses} curCourse={curCourse} handleSelect={handleSelect}></NavHeader>
       <div className={styles.cont}>
-        {isLoading ?
-          <div className={styles.mask}>Loading...</div> :
-          <>
-            <div className={`${styles.grid} ${styles.header}`}>
-              <span onClick={() => requestSort("usn")}>学号 {sortConfig.key === "usn" && (sortConfig.direction === "asc" ? "↑" : "↓")}</span>
-              <span onClick={() => requestSort("uname")}>姓名 {sortConfig.key === "uname" && (sortConfig.direction === "asc" ? "↑" : "↓")}</span>
-              <span onClick={() => requestSort("ucredit")}>积分 {sortConfig.key === "ucredit" && (sortConfig.direction === "asc" ? "↑" : "↓")}</span>
-              <span onClick={() => requestSort("uclass")}>班级 {sortConfig.key === "uclass" && (sortConfig.direction === "asc" ? "↑" : "↓")}</span>
-            </div>
+        <div className={`${styles.grid} ${styles.header}`}>
+          <span onClick={() => requestSort("usn")}>学号 {sortConfig.key === "usn" && (sortConfig.direction === "asc" ? "↑" : "↓")}</span>
+          <span onClick={() => requestSort("uname")}>姓名 {sortConfig.key === "uname" && (sortConfig.direction === "asc" ? "↑" : "↓")}</span>
+          <span onClick={() => requestSort("ucredit")}>积分 {sortConfig.key === "ucredit" && (sortConfig.direction === "asc" ? "↑" : "↓")}</span>
+          <span onClick={() => requestSort("uclass")}>班级 {sortConfig.key === "uclass" && (sortConfig.direction === "asc" ? "↑" : "↓")}</span>
+        </div>
 
+        {isLoading ? <div className={styles.mask}>Loading...</div> : (
+          ranks.length ? (
             <div className={styles.wrap}>
               {sortedRanks.map((item) => (
-                <div className={styles.grid} key={item.id}>
-                  <span>{item.usn}</span>
-                  <span>{item.uname}</span>
-                  <span><span className={styles.desktop}>{'⭐'.repeat(item.ucredit)}</span><span className={styles.mobile}>{item.ucredit}</span></span>
-                  <span>{item.uclass}</span>
-                  {/* <td>{item.updated_at ? new Date(item.updated_at).toLocaleString("zh-CN") : "-"}</td> */}
-                </div>
+                <RankItem key={item.id} rankItem={item}></RankItem>
               ))}
             </div>
-          </>
-        }
-        {/* if (!ranks || ranks.length == 0) return <div>数据为空</div>; */}
+          ) : <div className={styles.mask}>Empty...</div>
+        )}
+
       </div>
     </div>
   );

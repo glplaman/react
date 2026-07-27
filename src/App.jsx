@@ -6,7 +6,7 @@ function App() {
   return (
     <>
       <Rank></Rank>
-      <Footer></Footer>
+      <Footer ></Footer>
     </>
   );
 }
