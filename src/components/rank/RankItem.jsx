@@ -6,6 +6,7 @@ const RankItem = ({ rankItem }) => {
       <span>{rankItem.uname}</span>
       <span><span className={styles.desktop}>{'⭐'.repeat(rankItem.ucredit)}</span><span className={styles.mobile}>{rankItem.ucredit}</span></span>
       <span>{rankItem.uclass}</span>
+      <span>{rankItem.uyear}</span>
       {/* <td>{rankItem.updated_at ? new Date(rankItem.updated_at).toLocaleString("zh-CN") : "-"}</td> */}
     </div>
   )

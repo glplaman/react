@@ -2,6 +2,7 @@ import { useEffect, useState, useMemo } from "react";
 import supabase from "../../utils/supabase-client";
 import NavHeader from "./NavHeader";
 import RankItem from "./RankItem";
+import SqlModal from "../sqlModal";
 // fontsource 1
 import '@fontsource/montecarlo';
 // fontsource 2
@@ -18,19 +19,27 @@ export default function Rank() {
   const [curCourse, setCurCourse] = useState(courses[0].title);
   const [ranks, setRanks] = useState([]);
   const [sortConfig, setSortConfig] = useState({ key: null, direction: "asc" });
-
-  useEffect(() => {
-    getRanks();
-  }, [course]);
+  const [modal, setModal] = useState(false);
 
   const getRanks = async () => {
     setIsLoading(true);
-    const { error, data } = await supabase.from("ranks").select('id,usn,uname,ucredit,uclass').eq("ucourse", course);
+    const { error, data } = await supabase.from("ranks").select('id,usn,uname,ucredit,uclass,uyear').eq("ucourse", course);
     if (error) {
-      console.error(error);
+      // console.error(error);
       return;
     }
-    console.log('data', data);
+    // console.log('data', data);
+    setRanks(data);
+    setIsLoading(false);
+  };
+  const getSqlUsn = async (usn) => {
+    setIsLoading(true);
+    const { error, data } = await supabase.from("ranks").select('id,usn,uname,ucredit,uclass,uyear').eq("usn", usn);
+    if (error) {
+      // console.error(error);
+      return;
+    }
+    // console.log('data', data);
     setRanks(data);
     setIsLoading(false);
   };
@@ -69,28 +78,69 @@ export default function Rank() {
     setCurCourse(title)
   }
 
-  return (
-    <div className={styles.rank}>
-      <NavHeader courses={courses} curCourse={curCourse} handleSelect={handleSelect}></NavHeader>
-      <div className={styles.cont}>
-        <div className={`${styles.grid} ${styles.header}`}>
-          <span onClick={() => requestSort("usn")}>学号 {sortConfig.key === "usn" && (sortConfig.direction === "asc" ? "↑" : "↓")}</span>
-          <span onClick={() => requestSort("uname")}>姓名 {sortConfig.key === "uname" && (sortConfig.direction === "asc" ? "↑" : "↓")}</span>
-          <span onClick={() => requestSort("ucredit")}>积分 {sortConfig.key === "ucredit" && (sortConfig.direction === "asc" ? "↑" : "↓")}</span>
-          <span onClick={() => requestSort("uclass")}>班级 {sortConfig.key === "uclass" && (sortConfig.direction === "asc" ? "↑" : "↓")}</span>
-        </div>
+  const handleSql = () => {
+    setModal(true)
+  }
 
-        {isLoading ? <div className={styles.mask}>Loading...</div> : (
-          ranks.length ? (
-            <div className={styles.wrap}>
-              {sortedRanks.map((item) => (
-                <RankItem key={item.id} rankItem={item}></RankItem>
-              ))}
-            </div>
-          ) : <div className={styles.mask}>Empty...</div>
-        )}
+  const handleSqlClose = () => {
+    setModal(false)
+  }
 
+  const handleUsn = (usn) => {
+    console.log(usn);
+    setModal(false)
+    getSqlUsn(usn)
+    setCourse('')
+  }
+  // depending on course
+  useEffect(() => {
+    getRanks();
+  }, [course]);
+
+  const Loading = () => {
+    return (
+      <div className={styles.mask}>
+        <span className='font-mc'>Loading...</span>
       </div>
-    </div>
+    )
+  }
+
+  const RanksList = () => {
+    return (
+      ranks.length ? (
+        <>
+          <div className={`${styles.grid} ${styles.header}`}>
+            <span onClick={() => requestSort("usn")}>学号 {sortConfig.key === "usn" && (sortConfig.direction === "asc" ? "↑" : "↓")}</span>
+            <span onClick={() => requestSort("uname")}>姓名 {sortConfig.key === "uname" && (sortConfig.direction === "asc" ? "↑" : "↓")}</span>
+            <span onClick={() => requestSort("ucredit")}>积分 {sortConfig.key === "ucredit" && (sortConfig.direction === "asc" ? "↑" : "↓")}</span>
+            <span onClick={() => requestSort("uclass")}>班级 {sortConfig.key === "uclass" && (sortConfig.direction === "asc" ? "↑" : "↓")}</span>
+            <span onClick={() => requestSort("uyear")}>年度 {sortConfig.key === "uyear" && (sortConfig.direction === "asc" ? "↑" : "↓")}</span>
+          </div>
+          {sortedRanks.map((item) => (
+            <RankItem key={item.id} rankItem={item}></RankItem>
+          ))}
+        </>
+      ) : <p>Empty...</p>
+    )
+  }
+
+  return (
+    <>
+      <NavHeader courses={courses}
+        curCourse={curCourse}
+        handleSelect={handleSelect}
+        handleSql={handleSql}></NavHeader>
+
+      <div className={styles.cont}>
+        {isLoading ? <Loading></Loading> : <RanksList></RanksList>}
+
+        {modal &&
+          <div className={styles.mask} >
+            <SqlModal handleSqlClose={handleSqlClose} handleUsn={handleUsn}></SqlModal>
+          </div>
+        }
+      </div>
+
+    </>
   );
 }

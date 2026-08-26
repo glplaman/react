@@ -134,15 +134,22 @@ input,
 textarea {
   border: none;
   background-color: transparent;
-  font: inherit;
+  /* font: inherit; */
   outline: none;
+}
+
+input {
+  padding: 0 var(--p-m-g);
+  height: 40px;
 }
 
 button {
   cursor: pointer;
   background-color: var(--main-color);
   color: #fff;
-  padding: 4px 20px;
+  padding: 0 var(--p-m-g);
+  height: 40px;
+  text-transform: capitalize;
 }
 
 textarea {
@@ -170,6 +177,13 @@ ul {
 
 .blue {
   background-color: #089;
+}
+
+.font-mc {
+  font-size: 2rem;
+  /* fontsource 3 */
+  font-family: 'MonteCarlo', cursive;
+  color: var(--main-color);
 }
 
 /* react-masonry-css */

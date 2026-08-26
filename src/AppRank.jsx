@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import Rank from "./components/rank";
 import Footer from "./components/Footer";
 function App() {
@@ -6,7 +5,7 @@ function App() {
   return (
     <>
       <Rank></Rank>
-      <Footer ></Footer>
+      <Footer></Footer>
     </>
   );
 }

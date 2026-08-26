@@ -1,8 +1,7 @@
-import { useEffect, useState } from "react";
-import { BrowserRouter, Routes, Route, NavLink } from "react-router";
+import { Routes, Route, NavLink } from "react-router";
 import Login from "./components/Login";
 import Register from './components/Register'
-import Rank from './components/Rank'
+import Rank from './components/rank'
 // import Center from './components/Center'
 import Test from './components/Test'
 // import Message from './components/Message'
@@ -16,7 +15,7 @@ import './App.css'
 const App = () => {
 
   return (
-    <BrowserRouter basename="/common/rank">
+    <>
       <header>Lorem ipsum dolor sit amet.</header>
       <HelloWorld></HelloWorld>
       <nav>
@@ -47,7 +46,7 @@ const App = () => {
         <Route path="*" element={<h1>Not Found</h1>}></Route>
       </Routes>
       <Footer></Footer>
-    </BrowserRouter>
+    </>
   )
 }
 

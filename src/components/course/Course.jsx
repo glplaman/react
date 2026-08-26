@@ -1,5 +1,5 @@
 import { Outlet, NavLink } from "react-router"
-const course = () => {
+const Course = () => {
   return (
     <>
       <h2>Course</h2>
@@ -12,4 +12,4 @@ const course = () => {
   )
 }
 
-export default course
+export default Course

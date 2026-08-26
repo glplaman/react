@@ -1,0 +1,39 @@
+.box {
+  position: relative;
+  box-shadow: 1px 1px 10px rgba(0, 0, 0, 0.1);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 40px;
+  padding: 0 10px;
+  margin-bottom: 20px;
+  background-color: var(--main-color);
+  color: #fff;
+}
+
+.close {
+  cursor: pointer;
+}
+
+.form {
+  display: flex;
+  padding: 20px 40px;
+}
+
+.ipt {
+  flex: 1;
+  border: 1px solid #808080;
+}
+
+.btn {
+  padding-left: 20px;
+  padding-right: 20px;
+  background-color: #ef6969;
+
+  &:hover {
+    background-color: var(--main-color);
+  }
+}
