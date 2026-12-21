@@ -1,7 +1,18 @@
 .grid {
   display: grid;
-  grid-template-columns: auto 80px 1fr 120px auto;
+  grid-template-columns: 78px 80px 1fr 120px 48px 48px;
   gap: 10px;
+}
+
+.grid:nth-child(odd) {
+  background-color: #f5f6f7;
+}
+
+.grid span:nth-child(3) {
+  max-width: 550px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .mobile {
@@ -16,5 +27,13 @@
 
   .mobile {
     display: block;
+  }
+
+  .grid {
+    grid-template-columns: auto 80px 1fr 120px;
+  }
+
+  .grid>span:nth-last-child(-n+2) {
+    display: none;
   }
 }

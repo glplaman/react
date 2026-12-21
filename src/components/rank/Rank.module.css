@@ -1,6 +1,6 @@
 .grid {
   display: grid;
-  grid-template-columns: auto 80px 1fr 120px auto;
+  grid-template-columns: 78px 80px 1fr 120px 48px 48px;
   gap: 10px;
 }
 
@@ -13,6 +13,7 @@
 
   span {
     cursor: pointer;
+    font-weight: 600;
   }
 }
 
@@ -40,4 +41,15 @@
 
 .grid:nth-child(odd) {
   background-color: #f7f7f7;
+}
+
+@media screen and (max-width:768px) {
+
+  .grid {
+    grid-template-columns: auto 80px 1fr 120px;
+  }
+
+  .grid>span:nth-last-child(-n+2) {
+    display: none;
+  }
 }

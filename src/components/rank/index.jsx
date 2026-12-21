@@ -2,7 +2,7 @@ import { useEffect, useState, useMemo } from "react";
 import supabase from "../../utils/supabase-client";
 import NavHeader from "./NavHeader";
 import RankItem from "./RankItem";
-import SqlModal from "../sqlModal";
+// import SqlModal from "../sqlModal";
 // fontsource 1
 import '@fontsource/montecarlo';
 // fontsource 2
@@ -19,11 +19,17 @@ export default function Rank() {
   const [curCourse, setCurCourse] = useState(courses[0].title);
   const [ranks, setRanks] = useState([]);
   const [sortConfig, setSortConfig] = useState({ key: null, direction: "asc" });
-  const [modal, setModal] = useState(false);
+  // const [modal, setModal] = useState(false);
 
   const getRanks = async () => {
     setIsLoading(true);
-    const { error, data } = await supabase.from("ranks").select('id,usn,uname,ucredit,uclass,uyear').eq("ucourse", course);
+    const { error, data } = await supabase.from("ranks")
+      .select('id,usn,uname,ucredit,uclass,uyear,uterm')
+      .eq("ucourse", course)
+      .order('uyear', { ascending: false })
+      .order('uterm', { ascending: false })
+      .order('uclass', { ascending: true })
+      .order('ucredit', { ascending: false });
     if (error) {
       // console.error(error);
       return;
@@ -32,17 +38,16 @@ export default function Rank() {
     setRanks(data);
     setIsLoading(false);
   };
-  const getSqlUsn = async (usn) => {
-    setIsLoading(true);
-    const { error, data } = await supabase.from("ranks").select('id,usn,uname,ucredit,uclass,uyear').eq("usn", usn);
-    if (error) {
-      // console.error(error);
-      return;
-    }
-    // console.log('data', data);
-    setRanks(data);
-    setIsLoading(false);
-  };
+
+  // const getSqlUsn = async (usn) => {
+  //   setIsLoading(true);
+  //   const { error, data } = await supabase.from("ranks").select('id,usn,uname,ucredit,uclass,uyear,uterm').eq("usn", usn);
+  //   if (error) {
+  //     return;
+  //   }
+  //   setRanks(data);
+  //   setIsLoading(false);
+  // };
 
   const requestSort = (key) => {
     let direction = "desc";
@@ -79,19 +84,20 @@ export default function Rank() {
   }
 
   const handleSql = () => {
-    setModal(true)
+    // setModal(true)
   }
 
-  const handleSqlClose = () => {
-    setModal(false)
-  }
+  // const handleSqlClose = () => {
+  //   setModal(false)
+  // }
 
-  const handleUsn = (usn) => {
-    console.log(usn);
-    setModal(false)
-    getSqlUsn(usn)
-    setCourse('')
-  }
+  // const handleUsn = (usn) => {
+  //   console.log(usn);
+  //   setModal(false)
+  //   getSqlUsn(usn)
+  //   setCourse('')
+  // }
+
   // depending on course
   useEffect(() => {
     getRanks();
@@ -115,9 +121,10 @@ export default function Rank() {
             <span onClick={() => requestSort("ucredit")}>积分 {sortConfig.key === "ucredit" && (sortConfig.direction === "asc" ? "↑" : "↓")}</span>
             <span onClick={() => requestSort("uclass")}>班级 {sortConfig.key === "uclass" && (sortConfig.direction === "asc" ? "↑" : "↓")}</span>
             <span onClick={() => requestSort("uyear")}>年度 {sortConfig.key === "uyear" && (sortConfig.direction === "asc" ? "↑" : "↓")}</span>
+            <span onClick={() => requestSort("uterm")}>学期 {sortConfig.key === "uterm" && (sortConfig.direction === "asc" ? "↑" : "↓")}</span>
           </div>
           {sortedRanks.map((item) => (
-            <RankItem key={item.id} rankItem={item}></RankItem>
+            <RankItem key={item.id} rankItem={item} className='className'></RankItem>
           ))}
         </>
       ) : <p>Empty...</p>
@@ -134,11 +141,11 @@ export default function Rank() {
       <div className={styles.cont}>
         {isLoading ? <Loading></Loading> : <RanksList></RanksList>}
 
-        {modal &&
+        {/* {modal &&
           <div className={styles.mask} >
             <SqlModal handleSqlClose={handleSqlClose} handleUsn={handleUsn}></SqlModal>
           </div>
-        }
+        } */}
       </div>
 
     </>

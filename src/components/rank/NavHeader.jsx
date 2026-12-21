@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import logo from "../../assets/starCup.svg";
-import search from '../../assets/search.svg'
+// import search from '../../assets/search.svg'
 import styles from './NavHeader.module.css'
 import { IoClose, IoMenu } from "react-icons/io5";
 const NavHeader = ({ courses, curCourse, handleSelect = () => { }, handleSql = () => { } }) => {
@@ -27,7 +27,7 @@ const NavHeader = ({ courses, curCourse, handleSelect = () => { }, handleSql = (
           </li>
         ))}
       </ul>
-      <div className={styles.search} onClick={handleSql}><img src={search} alt="search" /></div>
+      {/* <div className={styles.search} onClick={handleSql}><img src={search} alt="search" /></div> */}
     </nav>
   )
 }

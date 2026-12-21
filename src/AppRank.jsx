@@ -1,4 +1,4 @@
-import Rank from "./components/rank";
+import Rank from "./components/rank/index";
 import Footer from "./components/Footer";
 function App() {
 
